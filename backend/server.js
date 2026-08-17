@@ -11,12 +11,11 @@ connectDB();
 const app = express();
 
 // Middleware
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',');
-app.use(
-  cors({
-    origin: allowedOrigins,
-  })
-);
+app.use(cors({
+  origin: 'https://quicknotes.vercel.app',
+  credentials: true
+}));
+
 app.use(express.json());
 
 // Health check (useful for Render/Railway uptime pings)
