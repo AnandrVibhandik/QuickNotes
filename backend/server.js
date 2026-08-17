@@ -12,7 +12,7 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: 'https://quicknotes.vercel.app',
+  origin: true, // Automatically reflects the request origin (perfect for Vercel preview & production URLs)
   credentials: true
 }));
 
