@@ -1,4 +1,11 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+// Automatically ensures /api is always present, whether the env variable includes it or not
+const getApiUrl = () => {
+  const envUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+  const cleanUrl = envUrl.replace(/\/$/, ''); // Removes trailing slash if any
+  return cleanUrl.endsWith('/api') ? cleanUrl : `${cleanUrl}/api`;
+};
+
+const API_URL = getApiUrl();
 
 async function handleResponse(res) {
   const body = await res.json().catch(() => ({}));
